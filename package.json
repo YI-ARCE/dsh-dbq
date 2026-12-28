@@ -1,7 +1,11 @@
 {
   "name": "dsh-dbq",
-  "description": "DSH 插件：数据库连接查询与受控写入，提供 5 个模型工具、设置页与结果卡片，内置 Windows Go 网关 dbq.exe",
-  "version": "0.5.0",
+  "description": "DSH 插件：数据库连接查询与受控写入，提供 6 个模型工具、设置页与结果卡片，内置 Windows Go 网关 dbq.exe",
+  "version": "0.6.1",
+  "scripts": {
+    "build:gateway": "go -C ../dbq build -trimpath -o ../dsh-dbq/vendor/dbq.exe .",
+    "pack:local": "npm run build:gateway && npm pack"
+  },
   "type": "module",
   "main": "lib/index.js",
   "exports": {
